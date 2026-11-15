@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  /* New Core Design System Palette */
+  --color-espresso: #322D29;
+  --color-burgundy: #72383D;
+  --color-burgundy-hover: #5F2E32;
+  --color-clay: #AC9C8D;
+  --color-clay-hover: #99897A;
+  --color-stone: #D1C7BD;
+  --color-silver: #D9D9D9;
+  --color-linen: #EFE9E1;
+
+  /* Aliases & Semantic Tokens */
+  --color-leather: #322D29;
+  --color-mauve: #72383D;
+  --color-mauve-hover: #5F2E32;
+  --color-taupe: #AC9C8D;
+  --color-taupe-hover: #99897A;
+  --color-champagne: #D1C7BD;
+  --color-rosegold: #D1C7BD;
+  --color-ivory: #EFE9E1;
+  --color-muted: #7A6E65;
+  --color-card-border: rgba(114, 56, 61, 0.15);
+  
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  :root {
+    --bg-primary: #EFE9E1;
+    --bg-secondary: #D1C7BD;
+    --bg-card: #FFFFFF;
+    --text-main: #322D29;
+    --text-muted: #7A6E65;
+    --border-color: rgba(114, 56, 61, 0.15);
+  }
+
+  body {
+    background-color: #EFE9E1;
+    color: #322D29;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-serif-heading {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+}
+
+/* Glassmorphism & Luxury Styling */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(114, 56, 61, 0.15);
+  border-radius: 18px;
+}
+
+.glass-nav {
+  background: rgba(239, 233, 225, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(114, 56, 61, 0.15);
+}
+
+/* Custom Soft Luxury Shadows */
+.shadow-soft {
+  box-shadow: 0 10px 30px -10px rgba(114, 56, 61, 0.15);
+}
+
+.shadow-soft-lg {
+  box-shadow: 0 20px 40px -15px rgba(114, 56, 61, 0.22);
+}
+
+.card-hover {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+  border-radius: 18px;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 35px -10px rgba(114, 56, 61, 0.2);
+  border-color: rgba(114, 56, 61, 0.3);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #EFE9E1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #AC9C8D;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #72383D;
+}
