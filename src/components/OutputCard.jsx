@@ -7,7 +7,6 @@ import {
 import { FaInstagram, FaFacebook } from 'react-icons/fa6';
 import { useContent } from '../context/ContentContext';
 import { apiService } from '../services/api';
-import { SocialPublisherModal } from './SocialPublisherModal';
 
 export const OutputCard = ({
   title,
@@ -24,10 +23,6 @@ export const OutputCard = ({
   const [isSendingEmail, setIsSendingEmail] = useState(false);
   const [publishState, setPublishState] = useState('idle');
   const [publishedPlatform, setPublishedPlatform] = useState(null);
-
-  // Social Publisher Modal state
-  const [isPublisherOpen, setIsPublisherOpen] = useState(false);
-  const [publisherPlatform, setPublisherPlatform] = useState('Instagram');
 
   // Edit section state
   const [activeContent, setActiveContent] = useState(content || '');
@@ -195,11 +190,6 @@ export const OutputCard = ({
   const showPublishIG = platformTag === 'Instagram' || title.toLowerCase().includes('instagram');
   const showPublishFB = platformTag === 'Facebook' || title.toLowerCase().includes('facebook');
 
-  const openPublisher = (targetPlatform) => {
-    setPublisherPlatform(targetPlatform);
-    setIsPublisherOpen(true);
-  };
-
   return (
     <motion.div
       initial={{ opacity: 0, y: 15 }}
@@ -253,24 +243,34 @@ export const OutputCard = ({
           {/* Post to Instagram Button */}
           {showPublishIG && (
             <button
-              onClick={() => openPublisher('Instagram')}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-[14px] bg-[#72383D] hover:bg-[#5F2E32] text-white text-xs font-bold shadow-sm transition-all active:scale-95"
-              title="Post to Instagram with image file upload"
+              onClick={() => handlePublish('Instagram')}
+              disabled={publishState === 'posting'}
+              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-[14px] bg-[#72383D] hover:bg-[#5F2E32] text-white text-xs font-bold shadow-sm transition-all active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed"
+              title="Post to Instagram"
             >
-              <FaInstagram className="w-3.5 h-3.5 text-white" />
-              <span>Post to Instagram</span>
+              {publishState === 'posting' ? (
+                <Loader2 className="w-3.5 h-3.5 animate-spin text-white" />
+              ) : (
+                <FaInstagram className="w-3.5 h-3.5 text-white" />
+              )}
+              <span>{publishState === 'posting' ? 'Posting...' : 'Post to Instagram'}</span>
             </button>
           )}
 
           {/* Post to Facebook Button */}
           {showPublishFB && (
             <button
-              onClick={() => openPublisher('Facebook')}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-[14px] bg-[#1877F2] hover:bg-[#166FE5] text-white text-xs font-bold shadow-sm transition-all active:scale-95"
-              title="Post to Facebook with image file upload"
+              onClick={() => handlePublish('Facebook')}
+              disabled={publishState === 'posting'}
+              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-[14px] bg-[#1877F2] hover:bg-[#166FE5] text-white text-xs font-bold shadow-sm transition-all active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed"
+              title="Post to Facebook"
             >
-              <FaFacebook className="w-3.5 h-3.5 text-white" />
-              <span>Post to Facebook</span>
+              {publishState === 'posting' ? (
+                <Loader2 className="w-3.5 h-3.5 animate-spin text-white" />
+              ) : (
+                <FaFacebook className="w-3.5 h-3.5 text-white" />
+              )}
+              <span>{publishState === 'posting' ? 'Posting...' : 'Post to Facebook'}</span>
             </button>
           )}
 
@@ -453,15 +453,6 @@ export const OutputCard = ({
         )}
       </AnimatePresence>
 
-      {/* Social Media Publisher Modal */}
-      <SocialPublisherModal
-        isOpen={isPublisherOpen}
-        onClose={() => setIsPublisherOpen(false)}
-        initialPlatform={publisherPlatform}
-        initialCaption={activeContent}
-        initialMediaUrl={activeImageUrl}
-        topic={topic || currentOutput?.topic || title}
-      />
     </motion.div>
   );
 };
